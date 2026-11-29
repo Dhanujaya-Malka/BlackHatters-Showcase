@@ -39,7 +39,9 @@
   let trackIdx = Number(localStorage.getItem(KEY_TRACK) || 0);
   if (trackIdx < 0 || trackIdx >= tracks.length) trackIdx = 0;
   let wantPlay = localStorage.getItem(KEY_PLAY) !== "0";
-  audio.muted = localStorage.getItem(KEY_MUTED) === "1";
+  const userMuted = localStorage.getItem(KEY_MUTED) === "1";
+  let autoMutedByPolicy = false;
+  audio.muted = userMuted;
 
   function updateUI() {
     const isPlaying = !audio.paused;
@@ -59,7 +61,9 @@
   function saveState() {
     try {
       localStorage.setItem(KEY_TRACK, String(trackIdx));
-      localStorage.setItem(KEY_MUTED, audio.muted ? "1" : "0");
+      if (!autoMutedByPolicy) {
+        localStorage.setItem(KEY_MUTED, audio.muted ? "1" : "0");
+      }
       if (!Number.isNaN(audio.currentTime) && audio.currentTime > 0) {
         localStorage.setItem(KEY_TIME, String(audio.currentTime));
       }
@@ -103,15 +107,26 @@
   function bindFirstGestureUnlock() {
     if (unlockBound) return;
     unlockBound = true;
-    function unlock() {
+    function unlock(e) {
       document.removeEventListener("pointerdown", unlock, true);
+      document.removeEventListener("touchstart", unlock, true);
       document.removeEventListener("keydown", unlock, true);
       unlockBound = false;
-      if (localStorage.getItem(KEY_PLAY) !== "0" && audio.paused) {
-        attemptPlay();
+      const onMuteBtn = e && e.target && e.target.closest && e.target.closest("#audio-mute");
+      if (autoMutedByPolicy && !onMuteBtn) {
+        autoMutedByPolicy = false;
+        audio.muted = localStorage.getItem(KEY_MUTED) === "1";
+      }
+      if (localStorage.getItem(KEY_PLAY) !== "0") {
+        if (audio.paused) {
+          attemptPlay();
+        } else {
+          updateUI();
+        }
       }
     }
     document.addEventListener("pointerdown", unlock, true);
+    document.addEventListener("touchstart", unlock, true);
     document.addEventListener("keydown", unlock, true);
   }
 
@@ -120,6 +135,16 @@
       await audio.play();
       updateUI();
     } catch {
+      // Browser blocked unmuted autoplay: pre-start muted so audio buffers & plays instantly on first tap
+      if (!audio.muted) {
+        autoMutedByPolicy = true;
+        audio.muted = true;
+        try {
+          await audio.play();
+        } catch {
+          // Wait for first user gesture
+        }
+      }
       updateUI();
       bindFirstGestureUnlock();
     }
@@ -159,6 +184,7 @@
   }
 
   function toggleMute() {
+    autoMutedByPolicy = false;
     audio.muted = !audio.muted;
     saveState();
     updateUI();
