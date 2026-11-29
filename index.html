@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%3Cpolygon%20points%3D%2232%2C3%2058%2C18%2058%2C46%2032%2C61%206%2C46%206%2C18%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20fill%3D%22%23050507%22/%3E%3Cpath%20d%3D%22M22%2035L24%2024Q27%2017%2032%2020Q37%2017%2040%2024L42%2035Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M12%2038Q32%2047%2052%2038Q52%2033%2042%2034.5L22%2034.5Q12%2033%2012%2038Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M22.4%2031H41.6L42%2034.5H22Z%22%20fill%3D%22%23050507%22/%3E%3C/svg%3E" />
+  <title>Cybersecurity | BLACK HATTERS</title>
+  <link rel="stylesheet" href="./css/cyber.css" />
+</head>
+<body class="landing-guest" data-page="landing">
+  <!-- Reusable Animated SVG Brand Emblem -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 64 64" fill="none">
+      <polygon class="hex" points="32,3 58,18 58,46 32,61 6,46 6,18" stroke="#fff" stroke-width="2" stroke-linejoin="round" fill="rgba(255,255,255,.06)"/>
+      <path d="M6 32H12M52 32H58" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="12" cy="32" r="1.6" fill="#a1a1aa"/>
+      <circle cx="52" cy="32" r="1.6" fill="#a1a1aa"/>
+      <path d="M22 35L24 24Q27 17 32 20Q37 17 40 24L42 35Z" fill="#fff"/>
+      <path d="M12 38Q32 47 52 38Q52 33 42 34.5L22 34.5Q12%2033%2012%2038Z" fill="#fff"/>
+      <path d="M22.4 31H41.6L42 34.5H22Z" fill="#050507"/>
+      <path d="M25 41Q32 45 39 41L38 47Q32 50 26 47Z" fill="#050507" opacity=".9"/>
+      <g class="eye" fill="#fff">
+        <rect x="27.5" y="43.2" width="3" height="1.4" rx=".7"/>
+        <rect x="33.5" y="43.2" width="3" height="1.4" rx=".7"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="progress" id="progress"></div>
+
+  <div id="boot">
+    <div class="boot-d1">&gt; initializing BLACK_HATTERS kernel...</div>
+    <div class="boot-d2">&gt; loading threat intelligence modules... [OK]</div>
+    <div class="boot-d3">&gt; firewall online... [OK]</div>
+    <div class="boot-d4">&gt; access granted.</div>
+    <div class="bar"><i></i></div>
+  </div>
+
+  <!-- Cyber Atmosphere Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="aurora a" aria-hidden="true"></div>
+  <div class="aurora b" aria-hidden="true"></div>
+  <canvas id="cyber-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="glow" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Top Navbar -->
+  <nav class="navbar" id="top-navbar">
+    <a href="#top" class="brand" id="brand-logo">
+      <svg class="logo-svg" role="img" aria-label="Black Hatters logo"><use href="#logo"/></svg>
+      BLACK <span>HATTERS</span>
+    </a>
+
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle Menu">[ MENU ]</button>
+
+    <div id="nav-right" class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">Identity</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#operations">Operations</a></li>
+        <li><a href="#terminal">Terminal</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Minimalist Sound Control Bar (Play/Pause + 1-Click Mute) -->
+  <div id="audio-hud" class="audio-hud hidden" role="region" aria-label="Music Control">
+    <button type="button" id="audio-toggle" class="audio-icon-btn" title="Play / Pause Music">
+      <span class="audio-dot"></span>
+      <svg id="icon-play" class="audio-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <svg id="icon-pause" class="audio-svg hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+      </svg>
+    </button>
+
+    <button type="button" id="audio-mute" class="audio-icon-btn" title="Sound On / Off (M)">
+      <svg id="icon-vol-on" class="audio-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+      </svg>
+      <svg id="icon-vol-off" class="audio-svg hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color: var(--red);">
+        <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="page-content" id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="badge"><div class="pulse-dot"></div>System Active // Security Collective</div>
+      <h1 class="glitch" id="glitch" data-text="DEFEND THE&#10;DIGITAL&#10;FRONTIER.">DEFEND THE<br />DIGITAL<br />FRONTIER.</h1>
+      <p>Offensive security research, penetration testing, and next-gen threat intelligence. We break systems to make them unbreakable.</p>
+      <div class="typed" id="typed"></div>
+      <div class="cta-group">
+        <a href="#operations" class="btn btn-primary">Explore Operations</a>
+        <a href="#terminal" class="btn btn-secondary">Launch Terminal</a>
+      </div>
+      <div class="scroll-hint"><div class="scroll-line"></div>Scroll to explore</div>
+    </section>
+
+    <!-- Live Telemetry Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="ticker"></div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="cyber-section reveal">
+      <div class="section-tag">// 01. WHO WE ARE</div>
+      <h2 class="section-title">THE BLACK HATTERS COLLECTIVE</h2>
+      <div class="about-grid">
+        <div class="image-frame"><img src="./img/logo-banner.png" alt="Black Hatters Cybersecurity" /></div>
+        <div class="about-text">
+          <p>We are a dedicated cybersecurity group focused on ethical hacking, CTF competitions, network defense, and real-world vulnerability discovery. Our mission is to push technical boundaries and build resilient digital ecosystems.</p>
+          <div class="stats-row">
+            <div><div class="stat-num" data-count="24" data-suffix="/7">0</div><div class="stat-label">Threat Focus</div></div>
+            <div><div class="stat-num" data-count="50" data-suffix="+">0</div><div class="stat-label">Labs &amp; CTFs</div></div>
+            <div><div class="stat-num" data-count="100" data-suffix="%">0</div><div class="stat-label">Ethical Ops</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll Showcase Gallery -->
+    <section id="gallery" class="cyber-section reveal">
+      <div class="section-tag">// THE UNDERGROUND</div>
+      <h2 class="section-title">BEHIND THE SCREEN</h2>
+      <div class="shots">
+        <figure class="shot wide">
+          <img src="./img/blakhatz.jpg" alt="Hooded hacker in front of a world map made of binary code" loading="lazy" />
+          <figcaption><b>Every system has a weak point.</b><span>We find it first.</span></figcaption>
+        </figure>
+        <div class="shot-row">
+          <figure class="shot">
+            <img src="./img/hacker-hero.png" alt="Hooded figure working at a laptop in the dark" loading="lazy" />
+            <figcaption><b>Silent. Focused. Ethical.</b><span>Late-night research, daytime defense.</span></figcaption>
+          </figure>
+          <div class="shot-note">
+            <div class="section-tag">// OUR CODE</div>
+            <h3>Hack to protect.</h3>
+            <p>Every test is authorized, every finding is reported, and every lesson is shared with the community.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Operations -->
+    <section id="operations" class="cyber-section reveal">
+      <div class="section-tag">// 02. CAPABILITIES</div>
+      <h2 class="section-title">CORE OPERATIONS</h2>
+      <div class="cards-grid">
+        <div class="card"><div class="card-num">01 // OFFENSIVE</div><h3>Penetration Testing</h3><p>Simulated real-world cyberattacks on web apps, APIs, and network infrastructure to uncover critical flaws before adversaries do.</p></div>
+        <div class="card"><div class="card-num">02 // COMPETITIVE</div><h3>CTF &amp; Red Teaming</h3><p>Active participation in Capture The Flag challenges covering cryptography, reverse engineering, binary exploitation, and forensics.</p></div>
+        <div class="card"><div class="card-num">03 // DEFENSE</div><h3>Server Hardening</h3><p>Securing Linux servers, cloud deployments, and tunneling architectures against unauthorized access and DDoS vectors.</p></div>
+      </div>
+    </section>
+
+    <!-- Interactive Terminal -->
+    <section id="terminal" class="cyber-section reveal">
+      <div class="section-tag">// 03. ACCESS CONSOLE</div>
+      <h2 class="section-title">INTERACTIVE TERMINAL</h2>
+      <div class="terminal-box" id="terminal-box">
+        <div class="terminal-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <div class="terminal-title">root@blackhatters:~</div>
+        </div>
+        <div class="terminal-body" id="term-output">
+          <div>Welcome to Black Hatters OS v2.6. Type <span style="color:#fff">help</span> to see available commands.</div>
+          <div class="term-input-row">
+            <span class="prompt">root@blackhatters:~$</span>
+            <input type="text" id="term-input" autocomplete="off" spellcheck="false" placeholder="type 'help'..." />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cyber-footer" id="cyber-footer">
+    <svg class="logo-svg foot-logo" aria-hidden="true"><use href="#logo"/></svg><br />
+    &copy; 2026 BLACK HATTERS CYBERSECURITY. ALL RIGHTS RESERVED.
+  </footer>
+
+  <script src="./js/showcase.js"></script>
+  <script src="./js/showcase-audio.js"></script>
+</body>
+</html>
